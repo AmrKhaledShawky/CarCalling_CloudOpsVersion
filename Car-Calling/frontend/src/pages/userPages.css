@@ -1,0 +1,295 @@
+.user-page-shell {
+  min-height: 100vh;
+  background: #f7f7f8;
+}
+
+.user-page-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.user-page-header {
+  margin-bottom: 24px;
+}
+
+.user-page-header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  color: #1a1a1a;
+}
+
+.user-page-header p {
+  margin: 0;
+  color: #666;
+}
+
+.user-page-status {
+  color: #555;
+  padding: 16px 0;
+}
+
+.user-page-error {
+  color: #8b0000;
+}
+
+.user-empty-state,
+.profile-card-form,
+.user-card {
+  background: white;
+  border: 1px solid #ececec;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+}
+
+.user-empty-state {
+  padding: 28px;
+  text-align: center;
+}
+
+.user-primary-link,
+.user-primary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #6b0202;
+  color: white;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.user-secondary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #fff4f4;
+  color: #8b0000;
+  border: 1px solid #f1c7c7;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.user-primary-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.user-secondary-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.user-card-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.user-card {
+  padding: 22px;
+}
+
+.user-card-actions {
+  margin-top: 18px;
+}
+
+.user-cancel-note {
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 0.92rem;
+}
+
+.user-cancel-note-warning {
+  color: #8b0000;
+}
+
+.user-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.user-card-top h2 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.user-card-top p {
+  margin: 0;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.user-card-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.user-card-details p {
+  margin: 0;
+  color: #555;
+}
+
+.booking-status {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.booking-status-pending {
+  background: #fff3df;
+  color: #8a5a00;
+}
+
+.booking-status-confirmed,
+.booking-status-active {
+  background: #e6f7ea;
+  color: #1d6d37;
+}
+
+.booking-status-cancelled {
+  background: #fde8e8;
+  color: #a21a1a;
+}
+
+.booking-status-rejected {
+  background: #fde8e8;
+  color: #a21a1a;
+}
+
+.booking-status-completed {
+  background: #ececff;
+  color: #3535a2;
+}
+
+.profile-card-form {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.profile-card-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-card-form span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #555;
+}
+
+.profile-card-form input,
+.profile-card-form select {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+
+.profile-card-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.user-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.user-modal-card {
+  width: min(100%, 560px);
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}
+
+.user-modal-card h2 {
+  margin: 0 0 8px;
+  color: #1a1a1a;
+}
+
+.user-modal-card > p {
+  margin: 0 0 16px;
+  color: #666;
+}
+
+.user-modal-alert {
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.user-modal-alert.warning {
+  background: #fff4e5;
+  color: #9a5b00;
+}
+
+.user-modal-alert.success {
+  background: #eaf8ee;
+  color: #1d6d37;
+}
+
+.user-modal-field {
+  display: block;
+  margin-bottom: 8px;
+  color: #444;
+  font-weight: 700;
+}
+
+.user-modal-textarea {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid #d7d7d7;
+  border-radius: 16px;
+  padding: 14px 16px;
+  resize: vertical;
+  font: inherit;
+  color: #222;
+}
+
+.user-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .user-card-details,
+  .profile-card-form {
+    grid-template-columns: 1fr;
+  }
+
+  .user-card-top {
+    flex-direction: column;
+  }
+
+  .user-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .user-modal-actions button {
+    width: 100%;
+  }
+}

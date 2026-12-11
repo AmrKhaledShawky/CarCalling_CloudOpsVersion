@@ -1,0 +1,106 @@
+.requests-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.requests-header h2 {
+  margin: 0;
+}
+
+.requests-header p {
+  margin: 8px 0 0;
+  color: #667085;
+}
+
+.requests-page-status,
+.requests-empty-state {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.requests-page-error {
+  color: #b42318;
+}
+
+.requests-table-wrapper {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.requests-table th,
+.requests-table td {
+  padding: 14px;
+  text-align: left;
+}
+
+.requests-table thead {
+  background: #f3f3f3;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status.confirmed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.cancelled,
+.status.unknown {
+  background: #f3f4f6;
+  color: #475467;
+}
+
+.actions svg {
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.approve-icon {
+  color: green;
+}
+
+.reject-icon {
+  color: red;
+}
+
+.requests-history-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #6b0202;
+  color: white;
+  text-decoration: none;
+}

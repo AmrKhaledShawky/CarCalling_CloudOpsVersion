@@ -1,0 +1,63 @@
+.admin-topbar {
+  position: fixed;
+  top: 0;
+  left: var(--admin-sidebar-width, 250px);
+  right: 0;
+  width: auto;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background-color: rgb(204, 204, 204);
+  border-bottom: 1px solid #ddd;
+  box-sizing: border-box;
+  margin: 0;
+  z-index: 1000;
+  transition: left 0.3s ease, transform 0.2s ease-in-out;
+}
+
+.admin-topbar.hidden {
+  transform: translateY(-100%);
+}
+
+.admin-title {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #000;
+  margin: 0;
+  line-height: 1;
+}
+
+.admin-icon {
+  font-size: 2rem;
+  cursor: pointer;
+  color: #000;
+  transition: color 0.2s ease;
+}
+
+.admin-icon:hover {
+  color: #6b0202;
+}
+
+.admin-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-menu-icon {
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #000;
+}
+
+.admin-container {
+  padding-top: 80px;
+}

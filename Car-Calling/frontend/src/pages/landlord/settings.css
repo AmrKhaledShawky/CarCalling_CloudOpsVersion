@@ -1,0 +1,364 @@
+.landlord-settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.landlord-settings-header h2,
+.landlord-settings-header p,
+.landlord-settings-card h3,
+.landlord-settings-card p,
+.landlord-settings-danger-item p {
+  margin: 0;
+}
+
+.landlord-settings-header h2 {
+  font-size: 2rem;
+  color: #111827;
+}
+
+.landlord-settings-header p {
+  margin-top: 8px;
+  color: #6b7280;
+  line-height: 1.55;
+}
+
+.landlord-settings-summary-card,
+.landlord-settings-card {
+  background: #ffffff;
+  border: 1px solid #eceff3;
+  border-radius: 22px;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+}
+
+.landlord-settings-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.landlord-settings-summary-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #3730a3;
+  flex-shrink: 0;
+}
+
+.landlord-settings-summary-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.landlord-settings-summary-copy strong {
+  color: #101828;
+}
+
+.landlord-settings-summary-copy span {
+  color: #667085;
+  overflow-wrap: anywhere;
+}
+
+.landlord-settings-summary-badge {
+  margin-left: auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ecfdf3;
+  color: #027a48;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.landlord-settings-card {
+  padding: 24px 26px;
+}
+
+.landlord-settings-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.landlord-settings-card h3 {
+  color: #111827;
+  font-size: 1.25rem;
+}
+
+.landlord-settings-card p {
+  margin-top: 8px;
+  color: #667085;
+  line-height: 1.55;
+}
+
+.landlord-settings-form {
+  display: grid;
+  gap: 18px;
+}
+
+.landlord-settings-field,
+.landlord-settings-dialog-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.landlord-settings-field span,
+.landlord-settings-dialog-field span {
+  margin-bottom: 6px;
+  color: #344054;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.landlord-settings-field input,
+.landlord-settings-dialog-field input {
+  width: 100%;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font: inherit;
+  color: #101828;
+  background: #ffffff;
+}
+
+.landlord-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.landlord-settings-primary-btn,
+.landlord-settings-secondary-btn,
+.landlord-settings-warning-btn,
+.landlord-settings-danger-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.landlord-settings-primary-btn {
+  background: linear-gradient(135deg, #6b0202, #8b0000);
+  color: #ffffff;
+}
+
+.landlord-settings-secondary-btn {
+  background: #f3f4f6;
+  color: #344054;
+}
+
+.landlord-settings-warning-btn {
+  background: #fff4e5;
+  color: #9a5b00;
+}
+
+.landlord-settings-danger-btn {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.landlord-settings-primary-btn:disabled,
+.landlord-settings-secondary-btn:disabled,
+.landlord-settings-warning-btn:disabled,
+.landlord-settings-danger-btn:disabled,
+.landlord-settings-dialog-close:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.landlord-settings-danger-card {
+  border-color: #f4c7c3;
+}
+
+.landlord-settings-danger-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.landlord-settings-danger-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #f9fafb;
+  border: 1px solid #eceff3;
+}
+
+.landlord-settings-danger-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.landlord-settings-danger-copy strong {
+  display: block;
+  color: #101828;
+  margin-bottom: 4px;
+}
+
+.landlord-settings-danger-item p {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.landlord-settings-danger-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.landlord-settings-danger-icon.warning {
+  background: #fff4e5;
+  color: #9a5b00;
+}
+
+.landlord-settings-danger-icon.danger {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.landlord-settings-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.landlord-settings-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.24);
+}
+
+.landlord-settings-dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: #f5f7fa;
+  color: #344054;
+  cursor: pointer;
+}
+
+.landlord-settings-dialog-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landlord-settings-dialog-icon.warning {
+  background: #fff4e5;
+  color: #9a5b00;
+}
+
+.landlord-settings-dialog-icon.danger {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.landlord-settings-dialog-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.landlord-settings-dialog-kicker {
+  color: #8b0000;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.landlord-settings-dialog-copy h3 {
+  margin: 0;
+  color: #101828;
+  font-size: 1.4rem;
+}
+
+.landlord-settings-dialog-copy p {
+  margin: 0;
+  color: #667085;
+  line-height: 1.6;
+}
+
+.landlord-settings-spin {
+  animation: landlord-settings-spin 0.9s linear infinite;
+}
+
+@keyframes landlord-settings-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .landlord-settings-summary-card,
+  .landlord-settings-danger-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .landlord-settings-summary-badge {
+    margin-left: 0;
+  }
+
+  .landlord-settings-actions {
+    flex-direction: column-reverse;
+  }
+
+  .landlord-settings-primary-btn,
+  .landlord-settings-secondary-btn,
+  .landlord-settings-warning-btn,
+  .landlord-settings-danger-btn {
+    width: 100%;
+  }
+
+  .landlord-settings-dialog {
+    padding: 22px;
+  }
+}

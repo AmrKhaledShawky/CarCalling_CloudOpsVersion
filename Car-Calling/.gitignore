@@ -1,0 +1,4 @@
+.backend-dev*.log
+.backend-dev*.err
+.frontend-dev.log
+backend/src/logs/

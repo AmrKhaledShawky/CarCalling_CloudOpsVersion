@@ -1,0 +1,150 @@
+/* Unified Navbar Styles */
+.main-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  width: 100%;
+  z-index: 100;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.main-navbar.transparent {
+  position: absolute;
+  top: 0;
+  background-color: transparent;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-decoration: none;
+}
+
+.navbar-logo span {
+  color: #6B0202;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #555 !important;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #6B0202 !important;
+}
+
+.nav-auth {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+}
+
+.btn-login {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid #6B0202;
+  border-radius: 50px;
+  color: #6B0202;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  background-color: rgba(107, 2, 2, 0.05);
+}
+
+.btn-register {
+  padding: 0.6rem 1.5rem;
+  background-color: #6B0202;
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn-register:hover {
+  background-color: #8b0303;
+  transform: translateY(-2px);
+}
+
+.btn-signout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-user-menu {
+  min-width: 140px;
+  justify-content: center;
+}
+
+.nav-user-menu {
+  position: relative;
+}
+
+.nav-user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #ececec;
+  border-radius: 18px;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 110;
+}
+
+.nav-user-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  border: none;
+  background: transparent;
+  text-decoration: none;
+  color: #333;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.nav-user-item:hover {
+  background: #f7f1f1;
+  color: #6B0202;
+}
+
+.nav-user-logout {
+  font-family: inherit;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+}
