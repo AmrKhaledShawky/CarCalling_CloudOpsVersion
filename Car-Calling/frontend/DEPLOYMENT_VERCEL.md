@@ -14,7 +14,7 @@ This project can be deployed as one free Vercel Hobby project:
 4. Copy the Node.js connection string and include a database name:
 
 ```text
-mongodb+srv://USER:PASSWORD@HOST/car-calling?retryWrites=true&w=majority&appName=CarCalling
+mongodb+srv://<username>:<password>@<cluster-host>/car-calling
 ```
 
 ## 2. Deploy On Vercel
@@ -37,7 +37,7 @@ Add these in Vercel Project Settings -> Environment Variables:
 
 ```text
 NODE_ENV=production
-MONGODB_URI=mongodb+srv://USER:PASSWORD@HOST/car-calling?retryWrites=true&w=majority&appName=CarCalling
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/car-calling
 JWT_SECRET=replace-with-a-long-random-secret
 JWT_REFRESH_SECRET=replace-with-a-different-long-random-secret
 JWT_EXPIRE=7d
