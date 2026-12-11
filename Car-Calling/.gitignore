@@ -2,3 +2,6 @@
 .backend-dev*.err
 .frontend-dev.log
 backend/src/logs/
+
+# Local Compose credentials
+/.env

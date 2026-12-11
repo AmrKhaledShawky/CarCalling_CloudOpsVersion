@@ -1,9 +1,11 @@
 node_modules
-npm-debug.log
-.env
+.env*
+**/.env*
 .git
-.gitignore
-Dockerfile
-docker-compose.yml
+*.log
+**/*.log
+src/logs
 uploads
+src/uploads
+coverage
 tests

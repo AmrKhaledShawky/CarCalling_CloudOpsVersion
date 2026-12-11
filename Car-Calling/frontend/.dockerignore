@@ -1,11 +1,11 @@
 node_modules
 dist
 .git
-.env
+.env*
+**/.env*
+.vite
+.vite-dev*
 .eslintcache
 .vscode
-build.log
-build2.log
-build_error.log
-docker_logs.txt
+coverage
 *.log
