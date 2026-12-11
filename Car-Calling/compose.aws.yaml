@@ -1,0 +1,17 @@
+services:
+  mongo:
+    volumes:
+      - type: bind
+        source: /srv/car-calling-data/mongodb
+        target: /data/db
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/car-calling-data/configdb
+        target: /data/configdb
+        bind:
+          create_host_path: false
+  backend:
+    environment:
+      AWS_REGION: ${AWS_REGION:?Set AWS_REGION in the deployment environment file}
+      CAR_PHOTO_BUCKET: ${CAR_PHOTO_BUCKET:?Set CAR_PHOTO_BUCKET to the private versioned bucket}

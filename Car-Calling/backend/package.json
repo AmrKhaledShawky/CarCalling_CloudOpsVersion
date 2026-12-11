@@ -26,6 +26,7 @@
   "author": "Car Calling Team",
   "license": "MIT",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1189.0",
     "bcryptjs": "^2.4.3",
     "cloudinary": "^1.41.0",
     "compression": "^1.7.4",
@@ -50,7 +51,7 @@
     "supertest": "^6.3.3"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "jest": {
     "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"],

@@ -1,0 +1,240 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Car Calling Learner Lab VPC, EC2, MongoDB data disk and listing-photo bucket
+Parameters:
+  AvailabilityZone:
+    Type: AWS::EC2::AvailabilityZone::Name
+  LinuxAmi:
+    Type: AWS::EC2::Image::Id
+    Description: Verified Amazon Linux 2023 x86_64 AMI in the selected lab Region
+  InstanceType:
+    Type: String
+    AllowedValues: [t3.micro, t3.small, t3.medium, t3a.micro, t3a.small, t3a.medium]
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+  AdminCidr:
+    Type: String
+    AllowedPattern: '[0-9]{1,3}(\.[0-9]{1,3}){3}/32'
+  DemoCidr:
+    Type: String
+    AllowedPattern: '[0-9]{1,3}(\.[0-9]{1,3}){3}/32'
+  RootGiB:
+    Type: Number
+    MinValue: 8
+    MaxValue: 30
+  DataGiB:
+    Type: Number
+    MinValue: 1
+    MaxValue: 50
+  LabInstanceProfile:
+    Type: String
+    Default: LabInstanceProfile
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.42.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: !Ref AvailabilityZone
+      VpcId: !Ref Vpc
+      CidrBlock: 10.42.1.0/24
+  PrivateSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      AvailabilityZone: !Ref AvailabilityZone
+      VpcId: !Ref Vpc
+      CidrBlock: 10.42.2.0/24
+  PublicRoutes:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+  PrivateRoutes:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+  PublicDefaultRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRoutes
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+  PublicAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRoutes
+  PrivateAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PrivateSubnet
+      RouteTableId: !Ref PrivateRoutes
+  AppSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Car Calling demo and administration from approved IPv4 addresses
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref AdminCidr}
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: !Ref DemoCidr}
+  DataVolume:
+    Type: AWS::EC2::Volume
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      AvailabilityZone: !Ref AvailabilityZone
+      VolumeType: gp3
+      Size: !Ref DataGiB
+      Encrypted: true
+      Tags:
+        - {Key: Name, Value: !Sub '${AWS::StackName}-mongo'}
+  AppInstance:
+    Type: AWS::EC2::Instance
+    DependsOn: [PublicDefaultRoute, PublicAssociation]
+    Properties:
+      ImageId: !Ref LinuxAmi
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      IamInstanceProfile: !Ref LabInstanceProfile
+      CreditSpecification:
+        CPUCredits: standard
+      MetadataOptions:
+        HttpEndpoint: enabled
+        HttpTokens: required
+        HttpPutResponseHopLimit: 2
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          AssociatePublicIpAddress: true
+          DeleteOnTermination: true
+          GroupSet: [!Ref AppSecurityGroup]
+          SubnetId: !Ref PublicSubnet
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: !Ref RootGiB
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+      Tags:
+        - {Key: Name, Value: !Sub '${AWS::StackName}-app'}
+        - {Key: Project, Value: CarCalling}
+      UserData:
+        Fn::Base64: !Sub |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          volume='${DataVolume}'
+          serial="$(printf '%s' "$volume" | tr -d '-')"
+          device="/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_$serial"
+          for attempt in {1..60}; do
+            if [ -b "$device" ]; then break; fi
+            sleep 5
+          done
+          test -b "$device"
+          filesystem="$(blkid -s TYPE -o value "$device" || true)"
+          if [ -z "$filesystem" ]; then
+            test "$(lsblk -nr -o TYPE "$device")" = disk
+            test -z "$(wipefs --noheadings --output TYPE "$device")"
+            mkfs.ext4 "$device"
+          else
+            test "$filesystem" = ext4
+          fi
+          uuid="$(blkid -s UUID -o value "$device")"
+          install -d /srv/car-calling-data /etc/car-calling
+          printf '%s\n' "$uuid" > /etc/car-calling/ebs.uuid
+          printf 'UUID=%s /srv/car-calling-data ext4 defaults,nofail,x-systemd.device-timeout=120 0 2\n' "$uuid" >> /etc/fstab
+          systemctl daemon-reload
+          mount /srv/car-calling-data
+          install -d /srv/car-calling-data/mongodb /srv/car-calling-data/configdb
+          dnf install -y docker git
+          compose_version=v2.40.3
+          plugin=docker-compose-linux-x86_64
+          source="https://github.com/docker/compose/releases/download/$compose_version"
+          temp="$(mktemp -d)"
+          cd "$temp"
+          curl --fail --silent --show-error --location "$source/$plugin" --output "$plugin"
+          curl --fail --silent --show-error --location "$source/$plugin.sha256" --output "$plugin.sha256"
+          sha256sum -c "$plugin.sha256"
+          install -Dm755 "$plugin" /usr/local/lib/docker/cli-plugins/docker-compose
+          cd /
+          rm -r "$temp"
+          install -d /etc/systemd/system/docker.service.d
+          cat > /etc/systemd/system/docker.service.d/ebs.conf <<'UNIT'
+          [Unit]
+          RequiresMountsFor=/srv/car-calling-data
+          [Service]
+          ExecStartPre=/usr/bin/mountpoint -q /srv/car-calling-data
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now docker
+          docker compose version
+  DataAttachment:
+    Type: AWS::EC2::VolumeAttachment
+    Properties:
+      Device: /dev/sdf
+      InstanceId: !Ref AppInstance
+      VolumeId: !Ref DataVolume
+  Photos:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - {Key: Project, Value: CarCalling}
+  PhotosPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Photos
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt Photos.Arn, !Sub '${Photos.Arn}/*']
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+Outputs:
+  InstanceId:
+    Value: !Ref AppInstance
+  PublicIpAtCreation:
+    Value: !GetAtt AppInstance.PublicIp
+  VpcId:
+    Value: !Ref Vpc
+  PublicSubnetId:
+    Value: !Ref PublicSubnet
+  PrivateSubnetId:
+    Value: !Ref PrivateSubnet
+  SecurityGroupId:
+    Value: !Ref AppSecurityGroup
+  DataVolumeId:
+    Value: !Ref DataVolume
+  PhotoBucket:
+    Value: !Ref Photos

@@ -6,6 +6,7 @@ import * as authService from '../services/auth/auth.service.js';
 import asyncHandler from '../utils/asyncHandler.js';
 import ApiError from '../utils/ApiError.js';
 import config from '../config/env.config.js';
+import imageStorage from '../services/car/carImageStorage.js';
 
 const SAFE_USER_FIELDS = '-password -refreshToken';
 
@@ -65,17 +66,6 @@ const normalizeTextOption = (value) => (
     ? value.trim().toLowerCase()
     : value
 );
-
-const getUploadedImageUrl = (file) => {
-  if (!file) return '';
-  if (file.buffer && file.mimetype) {
-    return `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
-  }
-  if (file.filename) return `uploads/${file.filename}`;
-  if (file.path) return file.path.replace(/\\/g, '/');
-
-  return '';
-};
 
 const normalizeAdminCarPayload = (payload = {}, existingCar = null) => {
   const status = normalizeTextOption(payload.status) || existingCar?.status || 'available';
@@ -358,15 +348,9 @@ export const getAllCars = asyncHandler(async (req, res) => {
 export const createCarAdmin = asyncHandler(async (req, res) => {
   const payload = normalizeAdminCarPayload(req.body);
   
-  if (req.file) {
-    payload.images = [{
-      url: getUploadedImageUrl(req.file),
-      alt: buildCarName(payload),
-      isPrimary: true
-    }];
-  }
-
-  const car = await Car.create(payload);
+  const car = await imageStorage.save(req.file, buildCarName(payload), (image) =>
+    Car.create(image ? { ...payload, images: [image] } : payload)
+  );
   const populated = await Car.findById(car._id).populate('owner', 'name email avatar phone');
   return sendSuccess(res, formatCarImages(populated), 'Car created successfully', 201);
 });
@@ -377,18 +361,14 @@ export const updateCarAdmin = asyncHandler(async (req, res) => {
 
   const payload = normalizeAdminCarPayload(req.body, existingCar);
 
-  if (req.file) {
-    payload.images = [{
-      url: getUploadedImageUrl(req.file),
-      alt: buildCarName(payload),
-      isPrimary: true
-    }];
-  }
-
-  const car = await Car.findByIdAndUpdate(req.params.id, payload, {
-    new: true,
-    runValidators: true
-  }).populate('owner', 'name email avatar phone');
+  const car = await imageStorage.save(req.file, buildCarName(payload), async (image) => {
+    const updated = await Car.findByIdAndUpdate(req.params.id, image ? { ...payload, images: [image] } : payload, {
+      new: true,
+      runValidators: true
+    }).populate('owner', 'name email avatar phone');
+    if (!updated) throw new ApiError(404, 'Car not found');
+    return updated;
+  });
   return sendSuccess(res, formatCarImages(car), 'Car updated successfully');
 });
 

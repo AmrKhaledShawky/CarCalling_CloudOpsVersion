@@ -1,6 +1,6 @@
 # AWS rollout for Car Calling
 
-This plan maps the CSE363 requirements to the issues maintained in Basmala’s CloudOps-Platform repository. Those issues are reference material for this repository. The application and R6 checks run locally. AWS implementation and evidence belong in the linked issues.
+This plan maps the CSE363 requirements to the issues maintained in Basmala’s CloudOps-Platform repository. Those issues are reference material for this repository. The application and R6 checks run locally. The [deployment runbook](aws-deployment.md) links to the checked-in AWS configuration. AWS runtime evidence remains pending in the linked work.
 
 | Stage | Requirements | Existing issues |
 | --- | --- | --- |

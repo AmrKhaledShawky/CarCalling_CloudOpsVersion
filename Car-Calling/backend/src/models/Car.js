@@ -112,7 +112,7 @@ const carSchema = new mongoose.Schema({
       type: String,
       required: true
     },
-    publicId: String, // Cloudinary public ID
+    publicId: String, // S3 key for new uploads or a legacy provider ID
     isPrimary: {
       type: Boolean,
       default: false

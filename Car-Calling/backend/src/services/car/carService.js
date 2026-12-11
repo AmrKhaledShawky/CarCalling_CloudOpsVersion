@@ -4,6 +4,7 @@ import ApiError from '../../utils/ApiError.js';
 import ApiFeatures from '../../utils/ApiFeatures.js';
 import logger from '../../utils/logger.js';
 import config from '../../config/env.config.js';
+import imageStorage from './carImageStorage.js';
 import { syncCompletedStatusesForBookings } from '../booking/bookingStatus.service.js';
 
 const serviceResult = ({ data = null, message = 'Success', statusCode = 200, meta = null } = {}) => ({
@@ -27,17 +28,6 @@ const normalizeTextOption = (value) => (
     ? value.trim().toLowerCase()
     : value
 );
-
-const getUploadedImageUrl = (file) => {
-  if (!file) return '';
-  if (file.buffer && file.mimetype) {
-    return `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
-  }
-  if (file.filename) return `uploads/${file.filename}`;
-  if (file.path) return file.path.replace(/\\/g, '/');
-
-  return '';
-};
 
 const formatCarImages = (car) => {
   if (!car) return car;
@@ -348,18 +338,10 @@ export const getCar = async ({ id }) => {
 export const createCar = async ({ body = {}, user, file = null }) => {
   const carPayload = normalizeCarPayload({ ...body }, { owner: getUserObjectId(user) });
 
-  if (file) {
-    const imageUrl = getUploadedImageUrl(file);
-    carPayload.images = [
-      {
-        url: imageUrl,
-        alt: `${carPayload.year} ${carPayload.make} ${carPayload.model}`.trim(),
-        isPrimary: true
-      }
-    ];
-  }
-
-  const car = await Car.create(carPayload);
+  const alt = `${carPayload.year} ${carPayload.make} ${carPayload.model}`.trim();
+  const car = await imageStorage.save(file, alt, (image) =>
+    Car.create(image ? { ...carPayload, images: [image] } : carPayload)
+  );
 
   logger.info({
     carId: car._id.toString(),
@@ -391,20 +373,14 @@ export const updateCar = async ({ id, body = {}, user, car: ownedCar = null, fil
 
   const carPayload = normalizeCarPayload({ ...body }, { existingCar: car });
 
-  if (file) {
-    const imageUrl = getUploadedImageUrl(file);
-    carPayload.images = [
-      {
-        url: imageUrl,
-        alt: `${carPayload.year} ${carPayload.make} ${carPayload.model}`.trim(),
-        isPrimary: true
-      }
-    ];
-  }
-
-  car = await Car.findByIdAndUpdate(id, carPayload, {
-    new: true,
-    runValidators: true
+  const alt = `${carPayload.year} ${carPayload.make} ${carPayload.model}`.trim();
+  car = await imageStorage.save(file, alt, async (image) => {
+    const updated = await Car.findByIdAndUpdate(id, image ? { ...carPayload, images: [image] } : carPayload, {
+      new: true,
+      runValidators: true
+    });
+    if (!updated) throw new ApiError(404, 'Car not found');
+    return updated;
   });
 
   logger.info({
