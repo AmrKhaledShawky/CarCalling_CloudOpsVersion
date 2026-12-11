@@ -110,4 +110,6 @@ For T5, use a consistent mount. With writes stopped, record a synthetic marker/c
 2. Stopping the instance does not eliminate EBS, snapshot or S3 charges. Confirm which artifacts must be retained for the demonstration and which disposable resources the owner authorizes removal of.
 3. For final teardown, delete the dedicated stack only after approval. The data volume and bucket have retention policies so stack deletion cannot silently discard project data. After verifying the stack/account and exporting required evidence, remove approved disposable restored volumes, snapshots, retained disk, and S3 versions and delete markers. A simple recursive S3 delete leaves prior versions behind. Inventory again, including public IP allocations, and record residual resources with an owner and removal time.
 
+4. After recording the cleanup result, sign out of the AWS Console in the shared desktop. Remove only deployment-specific temporary credentials if they were configured. A closed browser tab does not stop AWS resources.
+
 Local tests exercise the Compose merge and AWS image-storage behavior without making AWS API calls. The CloudFormation template is checked with `cfn-lint`. These checks do not establish lab permissions, service eligibility, deployed reachability, or backup recovery.
