@@ -1,0 +1,10 @@
+[
+  {"ParameterKey":"AvailabilityZone","ParameterValue":"REPLACE"},
+  {"ParameterKey":"LinuxAmi","ParameterValue":"REPLACE"},
+  {"ParameterKey":"InstanceType","ParameterValue":"REPLACE"},
+  {"ParameterKey":"KeyName","ParameterValue":"REPLACE"},
+  {"ParameterKey":"AdminCidr","ParameterValue":"REPLACE/32"},
+  {"ParameterKey":"DemoCidr","ParameterValue":"REPLACE/32"},
+  {"ParameterKey":"RootGiB","ParameterValue":"REPLACE"},
+  {"ParameterKey":"DataGiB","ParameterValue":"REPLACE"}
+]
